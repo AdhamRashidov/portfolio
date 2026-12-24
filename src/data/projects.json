@@ -58,7 +58,7 @@
       ],
       "githubLink": "https://github.com/AdhamRashidov/online-valuta-course-bot",
       "liveDemo": "https://t.me/Online_Valuta_Course_bot",
-      "image": "/images/valuta-course-bot.png",
+      "image": "/images/valuta-course-bot.jpg",
       "featured": false,
       "alarm": false
     },
@@ -76,7 +76,7 @@
       ],
       "githubLink": "https://github.com/AdhamRashidov/Media-Saver-Bot.git",
       "liveDemo": "https://t.me/saveMedia_universal_bot",
-      "image": "/images/media-saver-bot.png",
+      "image": "/images/media-saver-bot.jpg",
       "featured": false,
       "alarm": false
     },
@@ -99,7 +99,7 @@
       ],
       "githubLink": "https://github.com/AdhamRashidov/hmhy-front",
       "liveDemo": null,
-      "image": "/images/hmhy.png",
+      "image": "/images/hmhy.jpg",
       "featured": true,
       "alarm": false
     },
@@ -116,7 +116,7 @@
       ],
       "githubLink": "https://github.com/AdhamRashidov/SorovnomaApp",
       "liveDemo": "https://sorovnoma-app.vercel.app/",
-      "image": "/images/sorovnoma-app.png",
+      "image": "/images/sorovnoma-app.jpg",
       "featured": false,
       "alarm": false,
       "process": true
