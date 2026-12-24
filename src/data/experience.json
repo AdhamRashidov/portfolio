@@ -1,0 +1,40 @@
+[
+  {
+    "id": 1,
+    "title": "Softex",
+    "url": "https://www.softex.uz/",
+    "subtitle": "Full-Stack dasturchi",
+    "period": "09/2026 – 12/2026",
+    "location": "Navoiy",
+    "summary": "Uysot CRM ichida plagin sifatida ishlaydigan, har biri mijozning aniq muammosini hal qiladigan mini ilovalarni qabul qilib olib, ularni mustaqil yuritganman.",
+    "highlights": [
+      "Pulse, Collector, Call Bridge va SaaS Dashboard ilovalarini tuzatib, yaxshilab, ishlamay qolgan funksiyalarini qayta tiklaganman.",
+      "Jarayonni to'liq olib borganman: ishlab chiqish, testlash, deploy, production'dagi qo'llab-quvvatlash va dizayn qarorlari.",
+      "S-Ticket ichki portali uchun Telegram mini app yaratganman: xodimlar xato va so'rovlarni Telegram'dan chiqmasdan yuboradi, ular portal, Linear va jamoa kanaliga avtomatik tushadi.",
+      "Dasturchilar jamoasining KPI, sprint va vaqtini kuzatadigan Sprint Dashboard ichki tizimi ustida ishlaganman."
+    ]
+  },
+  {
+    "id": 2,
+    "title": "IT Center",
+    "url": null,
+    "subtitle": "Frontend o'qituvchisi",
+    "period": "08/2026 – 09/2026",
+    "location": "Navoiy",
+    "summary": "IT Park qoshidagi o'quv markazida dasturlashni endi boshlayotgan o'quvchilarga frontend asoslarini noldan o'rgatganman.",
+    "highlights": [
+      "HTML va CSS: sahifa tuzilishi va uni bezash asoslari.",
+      "JavaScript: til asoslaridan boshlab DOM bilan ishlashgacha."
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Robbit Akademiyasi",
+    "url": null,
+    "subtitle": "Amaliyotchi",
+    "period": "05/2026 – 07/2026",
+    "location": "Toshkent",
+    "summary": "Uch oylik amaliyotni muvaffaqiyatli o'tab, yakunida shartnoma asosida ishga qabul qilinganman.",
+    "highlights": []
+  }
+]

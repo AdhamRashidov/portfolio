@@ -11,20 +11,20 @@
       "id": 1,
       "category": "frontend",
       "title": "Pokla Ai",
-      "description": "Oziq ovqat mahsulotlarini kaloriyasi qanchaligini va Halol sertifikati bor yoki yo'qligini O'zbekiston musulmonlar idorasi fatvo markazi tomonidan tasdiqlangan ishonchli malumotlar asosida aniqlab beradigan Ai dietolog maslahatchiga ega bo'lgan kunlik kaloriya sarfingiz maqsadingiz va shunga o'xshash talablarizni bajaradigan hisoblab tartiblaydigan mobile App. ",
+      "description": "Oziq-ovqat mahsulotlarining kaloriyasi va halol sertifikatini aniqlab, kunlik ovqatlanishni rejalashtirishga yordam beradigan AI dietolog ilovasi. Mening hissam: jamoada frontend dasturchi sifatida landing sahifasi va admin panelini qurganman.",
       "techStack": [
         "TypeScript",
         "React",
         "Tailwind CSS",
         "ShadcnUI",
-        "Tanstaks Query"
+        "TanStack Query"
       ],
       "githubLink": null,
       "liveDemo": "https://front-5x3.pages.dev/",
       "image": "/images/PoklaAi.png",
       "featured": true,
       "alarm": false,
-      "process": true
+      "process": false
     },
     {
       "id": 2,
@@ -117,9 +117,32 @@
       "githubLink": "https://github.com/AdhamRashidov/SorovnomaApp",
       "liveDemo": "https://sorovnoma-app.vercel.app/",
       "image": "/images/sorovnoma-app.png",
-      "featured": true,
+      "featured": false,
       "alarm": false,
       "process": true
+    },
+    {
+      "id": 7,
+      "category": "fullstack",
+      "title": "Pulse",
+      "description": "UYSOT CRM uchun sotuv analitikasi ilovasi. Lidlar, qo'ng'iroqlar, oylik reja va reklama manbalarini CRM ichidagi bitta panelda tushunarli hisobotga aylantiradi. Softex'da full-stack dasturchi sifatida uni rivojlantirib, qo'llab-quvvatlaganman, landing sahifasini ham o'zim qilganman.",
+      "techStack": [
+        "TypeScript",
+        "Nest.js",
+        "PostgreSQL",
+        "Prisma",
+        "Redis",
+        "React",
+        "TanStack Query",
+        "Zustand",
+        "Tailwind CSS"
+      ],
+      "githubLink": null,
+      "liveDemo": "https://pulse-eta-lac.vercel.app/",
+      "image": "/images/pulse.jpg",
+      "featured": true,
+      "alarm": true,
+      "process": false
     }
   ]
 }

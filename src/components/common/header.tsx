@@ -50,8 +50,11 @@ export const Header = () => {
 
   const navLinks = [
     { name: "About", href: "#about" },
+    { name: "Experience", href: "#experience" },
     { name: "Projects", href: "#projects" },
     { name: "Stack", href: "#stack" },
+    { name: "Education", href: "#education" },
+    { name: "GitHub", href: "#github" },
     { name: "Contact", href: "#contact" },
   ];
 
@@ -115,7 +118,7 @@ export const Header = () => {
         </div>
 
         {/* Navigation */}
-        <div className="hidden md:flex items-center gap-6">
+        <div className="hidden lg:flex items-center gap-6">
           {navLinks.map((link) => {
             const sectionId = link.href.substring(1);
             const isActive = activeSection === sectionId;
@@ -164,7 +167,7 @@ export const Header = () => {
               <Button
                 variant="ghost"
                 size="icon"
-                className="md:hidden"
+                className="lg:hidden"
                 aria-label="Menyuni ochish"
               >
                 <Menu />

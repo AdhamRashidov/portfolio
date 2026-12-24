@@ -24,9 +24,9 @@ npx tsc -b       # type check only
 
 ## Data & archive rules
 
-1. **Active data**: project details **MUST** live in `src/data/projects.json`. `categories` defines the tabs and their order; each project links to one through its `category` field. To remove a tab, delete its `categories` entry; to add one, add an entry plus projects with the matching `category`. A category with no projects still shows, with an empty state.
+1. **Active data**: project details **MUST** live in `src/data/projects.json`. `categories` defines the tabs and their order; each project links to one through its `category` field. To remove a tab, delete its `categories` entry; to add one, add an entry plus projects with the matching `category`. A category with no projects is hidden until one is added (`getActiveCategories` in `lib/projects.ts`).
 2. **Archive (CRITICAL)**: `src/data/death.json` is strictly an offline archive for deleted/abandoned projects. **NEVER** import or use it in production components.
-3. **No hardcoded content**: do not hardcode portfolio data in JSX; pull active project data from `projects.json`.
+3. **No hardcoded content**: do not hardcode portfolio data in JSX; pull active project data from `projects.json` and work history/education from `experience.json`/`education.json` (both are `TimelineItem[]`, rendered by `custom/timeline-card.tsx`; `null` or empty fields are hidden).
 
 Project fields with non-obvious behavior (type in `src/types/types.ts`, rendered by `src/custom/project-card.tsx`):
 
@@ -40,13 +40,14 @@ Project fields with non-obvious behavior (type in `src/types/types.ts`, rendered
 - `main.tsx` (QueryClient, router, toaster) → `App.tsx` → `MainLayout` (header/footer) → `Home`, which stacks the sections. There is one real route; every other path redirects to `/`.
 - **Navigation is by section id, not routes.** `Header` observes every `section[id]` to highlight the active link and scrolls to it. A new section needs an `id`, a place in `pages/home.tsx`, and an entry in `navLinks` in `header.tsx` (shared by the desktop nav and the mobile sheet menu). The 64px header height is repeated in `main-layout.tsx` (`pt-16`), `header.tsx` (scroll offset) and `index.css` (`scroll-margin-top`).
 - **Projects flow**: `projects.json` → `lib/projects.ts` (filter/sort) → `pages/sections/projects.tsx` (tabs) → `custom/project-card.tsx`.
-- **GitHub data**: `hooks/gitHubService.ts` holds plain fetch functions (not hooks), consumed with `useQuery` in `about.tsx`. Calls are unauthenticated, hence rate limited, so keep the 1-hour `staleTime`. The full repo list is fetched only when its sheet opens (`enabled: false` + `refetch`).
+- **GitHub data**: `hooks/gitHubService.ts` holds plain fetch functions (not hooks), consumed with `useQuery` in `pages/sections/github.tsx`. Calls are unauthenticated, hence rate limited, so keep the 1-hour `staleTime` (set globally in `main.tsx`). The full repo list is fetched only when its sheet opens (`enabled: false` + `refetch`).
 - **Two Button components**: `components/ui/button.tsx` is the stock Shadcn one; `custom/button.tsx` is the customized one (adds `md`/`xl` sizes, larger `lg`, different `outline`/`ghost`). Check which is imported before using a size.
-- **Theme**: `utils/themetoggle.tsx` toggles `.dark` on `<body>` (not `<html>`) and stores it in `localStorage`. Tailwind v4 has no config file; tokens live in `src/index.css`. The first ~125 lines of that file are a commented-out old theme; edit the live one below it.
+- **Shared section pieces**: start new sections with `custom/section-header.tsx` (or `section-badge.tsx` alone) and render technologies with `custom/tech-badge.tsx` rather than repeating their classes.
+- **Theme**: `utils/themetoggle.tsx` toggles `.dark` on `<body>` (not `<html>`) and stores it in `localStorage`. Tailwind v4 has no config file; tokens live in `src/index.css`. The first ~125 lines of that file are a commented-out old theme; edit the live one below it. The design is deliberately minimal black and white: use `primary`/`foreground` for emphasis and do not add accent colors.
 
 ## Environment variables
 
-Read through `import.meta.env`, so they are public in the bundle: `VITE_GITHUB_USERNAME`, `VITE_EMAIL`, `VITE_GITHUB`, `VITE_LINKEDIN`, `VITE_TELEGRAM`, `VITE_INSTAGRAM`, `VITE_FREELANCER`. Social links are stored **without** `https://`; `footer.tsx` adds it (`VITE_EMAIL` is used with `mailto:`). `.env` is untracked; `.env.example` lists the keys, and production values are set in the Vercel project settings, so add new variables in all three places. Never put secrets in `VITE_` variables.
+Read through `import.meta.env`, so they are public in the bundle: `VITE_GITHUB_USERNAME`, `VITE_EMAIL`, `VITE_GITHUB`, `VITE_LINKEDIN`, `VITE_TELEGRAM`, `VITE_INSTAGRAM`, `VITE_FREELANCER`. Social links are stored **without** `https://`; `lib/contacts.ts` builds the full URLs (`CONTACT_LINKS`); use it instead of reading these variables or hardcoding links. `.env` is untracked; `.env.example` lists the keys, and production values are set in the Vercel project settings, so add new variables in all three places. Never put secrets in `VITE_` variables.
 
 ## Directory structure
 
@@ -57,10 +58,10 @@ src/
 ├── components/common/   # Layout pieces (header, footer)
 ├── components/ui/       # Low-level Shadcn UI elements
 ├── custom/              # Project-specific components
-├── data/                # Static JSON (projects.json, death.json)
+├── data/                # Static JSON (projects, experience, education; death.json is the archive)
 ├── hooks/               # Custom hooks & client-side API integrations
 ├── layout/              # Page layouts
-├── lib/                 # Shared non-UI helpers (cn, project filtering)
+├── lib/                 # Shared non-UI helpers (cn, project filtering, contact links)
 ├── pages/sections/      # Sections composed by pages/home.tsx
 ├── types/               # TypeScript interfaces
 └── utils/               # Small utility components (copy button, theme toggle)

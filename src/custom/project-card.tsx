@@ -2,6 +2,7 @@ import type { Project } from "@/types/types";
 import { ExternalLink, Github, Lock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { TechBadge } from "@/custom/tech-badge";
 
 type ProjectCardProps = {
   project: Project;
@@ -9,11 +10,12 @@ type ProjectCardProps = {
 
 export const ProjectCard = ({ project }: ProjectCardProps) => {
   return (
-    <div className="group relative flex flex-col bg-card border border-border rounded-[2rem] overflow-hidden hover:border-primary/20 transition-all duration-500 shadow-sm hover:shadow-2xl hover:shadow-primary/5">
+    <div className="group relative flex flex-col bg-card border border-border rounded-[2rem] overflow-hidden hover:border-primary/40 transition-all duration-500 shadow-sm hover:shadow-2xl hover:shadow-primary/5">
       <div className="relative aspect-video overflow-hidden border-b border-border">
         <img
           src={project.image}
           alt={project.title}
+          loading="lazy"
           className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
           onError={(e) => {
             (e.target as HTMLImageElement).src =
@@ -62,25 +64,15 @@ export const ProjectCard = ({ project }: ProjectCardProps) => {
           <h3 className="text-2xl font-bold group-hover:text-primary transition-colors italic leading-none tracking-tight">
             {project.title}
           </h3>
-          <p className="text-muted-foreground text-sm leading-relaxed line-clamp-4 overflow-scroll">
+          <p className="text-muted-foreground text-sm leading-relaxed">
             {project.description}
           </p>
         </div>
 
-        <div className="relative pt-4">
-          <div className="flex flex-nowrap overflow-x-auto gap-3 pb-3 no-scrollbar scroll-smooth">
-            {project.techStack.map((tech) => (
-              <span
-                key={tech}
-                className="shrink-0 cursor-pointer text-[10px] font-mono font-bold text-foreground/70 
-                   bg-secondary/30 px-3 py-1 rounded-lg border border-white/5
-                   shadow-[2px_2px_5px_rgba(0,0,0,0.3),-1px_-1px_3px_rgba(255,255,255,0.05)]
-                   hover:shadow-none hover:translate-y-px hover:text-primary transition-all uppercase tracking-tight"
-              >
-                {tech}
-              </span>
-            ))}
-          </div>
+        <div className="flex flex-wrap gap-2 pt-4 pb-3">
+          {project.techStack.map((tech) => (
+            <TechBadge key={tech} name={tech} />
+          ))}
         </div>
 
         <div className="flex flex-wrap items-center gap-4 pt-6 mt-auto border-t border-border/50">

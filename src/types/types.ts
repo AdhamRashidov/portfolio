@@ -33,3 +33,15 @@ export interface GitHubRepo {
   language: string | null;
   stargazers_count: number;
 }
+
+// Ish tajribasi va ta'lim uchun umumiy yozuv
+export interface TimelineItem {
+  id: number;
+  title: string;
+  url: string | null;
+  subtitle: string;
+  period: string;
+  location: string | null;
+  summary: string;
+  highlights: string[];
+}

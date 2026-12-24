@@ -1,3 +1,4 @@
+import { CONTACT_LINKS } from "@/lib/contacts";
 import { Github, Instagram, Linkedin, Mail, Origami, Send } from "lucide-react";
 
 export const Footer = () => {
@@ -6,32 +7,32 @@ export const Footer = () => {
   const socialLinks = [
     {
       icon: <Github size={18} />,
-      href: `https://${import.meta.env.VITE_GITHUB}`,
+      href: CONTACT_LINKS.github,
       label: "GitHub",
     },
     {
       icon: <Linkedin size={18} />,
-      href: `https://${import.meta.env.VITE_LINKEDIN}`,
+      href: CONTACT_LINKS.linkedin,
       label: "LinkedIn",
     },
     {
       icon: <Send size={18} />,
-      href: `https://${import.meta.env.VITE_TELEGRAM}`,
+      href: CONTACT_LINKS.telegram,
       label: "Telegram",
     },
     {
       icon: <Instagram size={18} />,
-      href: `https://${import.meta.env.VITE_INSTAGRAM}`,
+      href: CONTACT_LINKS.instagram,
       label: "instagram",
     },
     {
       icon: <Origami size={18} />,
-      href: `https://${import.meta.env.VITE_FREELANCER}`,
+      href: CONTACT_LINKS.freelancer,
       label: "Freelancer",
     },
     {
       icon: <Mail size={18} />,
-      href: `mailto:${import.meta.env.VITE_EMAIL}`,
+      href: CONTACT_LINKS.email,
       label: "Mail",
     },
   ];
