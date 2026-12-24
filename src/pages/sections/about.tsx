@@ -140,7 +140,7 @@ export const About = () => {
                     </span>
                   </div>
                 ) : (
-                  allRepos?.map((repo: any) => (
+                  allRepos?.map((repo) => (
                     <a
                       key={repo.id}
                       href={repo.html_url}
@@ -187,8 +187,7 @@ export const About = () => {
                     className="h-56 rounded-2xl bg-muted/20 animate-pulse border border-border/50"
                   />
                 ))
-            : topRepos?.map((repo: any) => {
-                console.log(repo, ".......");
+            : topRepos?.map((repo) => {
                 return (
                   <div
                     key={repo.id}

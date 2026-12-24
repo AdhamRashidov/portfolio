@@ -31,7 +31,7 @@ export const Footer = () => {
     },
     {
       icon: <Mail size={18} />,
-      href: `https://${import.meta.env.VITE_EMAIL}`,
+      href: `mailto:${import.meta.env.VITE_EMAIL}`,
       label: "Mail",
     },
   ];

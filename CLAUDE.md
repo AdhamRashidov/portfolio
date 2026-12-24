@@ -1,46 +1,67 @@
-# CLAUDE.md - Project Context & Rules
+# CLAUDE.md
 
-## 1. Project Overview
-- **Project Name**: Adham's Portfolio
-- **Description**: Personal developer portfolio website displaying projects, technical stack, GitHub repositories, and contact details.
-- **Main Goal**: High performance, responsive UI, clean architecture, and modular client-side structure.
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
----
+## Project
 
-## 2. Tech Stack & Dependencies
-- **Framework**: React (Vite) + TypeScript
-- **Styling**: Tailwind CSS / Shadcn UI / Lucide Icons
-- **Deployment**: Vercel (Pure Frontend architecture, no backend)
-- **Data Persistence**: Static JSON files located in `src/data/` (`projects.json`, `death.json`)
-- **API Services**: GitHub API integration via `src/hooks/gitHubService.ts` to fetch dynamic repository details
+Adham's personal developer portfolio: a single-page, frontend-only site (no backend) showing bio, projects, tech stack, GitHub repositories and contact links. Goals: high performance, responsive UI, clean modular structure. Deployed on Vercel.
 
----
+Stack: React 19 + TypeScript, Vite 7, Tailwind CSS v4, Shadcn UI (new-york, zinc), Lucide icons, TanStack Query, React Router 7.
 
-### 3. Data Architecture & Archive Rules
-1. **Active Data**: Static project details **MUST** stay inside `src/data/projects.json` (`categories` — tab ro'yxati tartibi; har bir loyiha `category` maydoni bilan bog'lanadi). Bo'limni olib tashlash uchun `categories` dan yozuvni o'chiring; yangi bo'lim qo'shish uchun `categories` ga yozuv va mos `category` li loyihalar qo'shing.
-2. **Archived Projects (CRITICAL)**: `src/data/death.json` is strictly an offline archive for deleted/abandoned projects. **NEVER** import or use `death.json` anywhere in production components (like `projects.tsx`).
-3. **No Hardcoded Content**: Do not hardcode raw portfolio data into JSX components. Always pull active project data from `projects.json`.
+UI copy and code comments are written in Uzbek; keep new user-facing text in Uzbek.
 
----
+## Commands
 
-## 4. Directory & File Architecture
-Strictly adhere to this directory structure when adding or modifying files:
+```bash
+npm run dev      # Vite dev server, exposed on the LAN (--host)
+npm run build    # tsc -b && vite build; this is also the type check
+npm run preview  # serve the production build
+npm run lint     # ESLint (flat config in eslint.config.js)
+npx tsc -b       # type check only
+```
+
+- There is no test framework; `npm run build` and `npm run lint` are the verification steps. Unused locals/parameters fail the build.
+
+## Data & archive rules
+
+1. **Active data**: project details **MUST** live in `src/data/projects.json`. `categories` defines the tabs and their order; each project links to one through its `category` field. To remove a tab, delete its `categories` entry; to add one, add an entry plus projects with the matching `category`. A category with no projects still shows, with an empty state.
+2. **Archive (CRITICAL)**: `src/data/death.json` is strictly an offline archive for deleted/abandoned projects. **NEVER** import or use it in production components.
+3. **No hardcoded content**: do not hardcode portfolio data in JSX; pull active project data from `projects.json`.
+
+Project fields with non-obvious behavior (type in `src/types/types.ts`, rendered by `src/custom/project-card.tsx`):
+
+- `id`: projects are sorted by `id` **descending** within a tab, so a higher id appears first. JSON order does not matter.
+- `githubLink` / `liveDemo`: `null` hides the corresponding buttons.
+- `featured`: badge on the image. `alarm`: "private source, copyright" notice. `process`: animated "in progress" badge.
+- `image`: absolute path into `public/`, e.g. `/images/foo.png`. A broken path silently falls back to a stock Unsplash photo.
+
+## Architecture
+
+- `main.tsx` (QueryClient, router, toaster) → `App.tsx` → `MainLayout` (header/footer) → `Home`, which stacks the sections. There is one real route; every other path redirects to `/`.
+- **Navigation is by section id, not routes.** `Header` observes every `section[id]` to highlight the active link and scrolls to it. A new section needs an `id`, a place in `pages/home.tsx`, and an entry in `navLinks` in `header.tsx` (shared by the desktop nav and the mobile sheet menu). The 64px header height is repeated in `main-layout.tsx` (`pt-16`), `header.tsx` (scroll offset) and `index.css` (`scroll-margin-top`).
+- **Projects flow**: `projects.json` → `lib/projects.ts` (filter/sort) → `pages/sections/projects.tsx` (tabs) → `custom/project-card.tsx`.
+- **GitHub data**: `hooks/gitHubService.ts` holds plain fetch functions (not hooks), consumed with `useQuery` in `about.tsx`. Calls are unauthenticated, hence rate limited, so keep the 1-hour `staleTime`. The full repo list is fetched only when its sheet opens (`enabled: false` + `refetch`).
+- **Two Button components**: `components/ui/button.tsx` is the stock Shadcn one; `custom/button.tsx` is the customized one (adds `md`/`xl` sizes, larger `lg`, different `outline`/`ghost`). Check which is imported before using a size.
+- **Theme**: `utils/themetoggle.tsx` toggles `.dark` on `<body>` (not `<html>`) and stores it in `localStorage`. Tailwind v4 has no config file; tokens live in `src/index.css`. The first ~125 lines of that file are a commented-out old theme; edit the live one below it.
+
+## Environment variables
+
+Read through `import.meta.env`, so they are public in the bundle: `VITE_GITHUB_USERNAME`, `VITE_EMAIL`, `VITE_GITHUB`, `VITE_LINKEDIN`, `VITE_TELEGRAM`, `VITE_INSTAGRAM`, `VITE_FREELANCER`. Social links are stored **without** `https://`; `footer.tsx` adds it (`VITE_EMAIL` is used with `mailto:`). `.env` is untracked; `.env.example` lists the keys, and production values are set in the Vercel project settings, so add new variables in all three places. Never put secrets in `VITE_` variables.
+
+## Directory structure
+
+Strictly adhere to this layout when adding files. Import with the `@/` alias (`src/`).
 
 ```text
 src/
-├── components/          # Reusable UI components
-│   ├── common/          # Common layout wrappers (Header.tsx, Footer.tsx)
-│   └── ui/              # Low-level Shadcn UI elements (button.tsx, badge.tsx, dialog.tsx, sheet.tsx)
-├── custom/              # Custom specialized project components
-├── data/                # Static JSON datasets (projects.json, death.json)
-├── hooks/               # Custom hooks & client-side API integrations (gitHubService.ts)
-├── layout/              # Page layouts & main wrappers (main-layout.tsx)
-├── lib/                 # Shared utilities and helper configs (utils.ts)
-├── pages/               # Page components and sections
-│   ├── sections/        # Modular page sections (about.tsx, contact.tsx, projects.tsx, stack.tsx)
-│   └── home.tsx         # Main home page component
-├── types/               # TypeScript interfaces & definitions (types.ts)
-├── utils/               # Utility components & helpers (copyButton.tsx, themetoggle.tsx)
-├── App.tsx              # Root application component
-├── main.tsx             # Application entry point
-└── index.css            # Global CSS styles and Tailwind imports
+├── components/common/   # Layout pieces (header, footer)
+├── components/ui/       # Low-level Shadcn UI elements
+├── custom/              # Project-specific components
+├── data/                # Static JSON (projects.json, death.json)
+├── hooks/               # Custom hooks & client-side API integrations
+├── layout/              # Page layouts
+├── lib/                 # Shared non-UI helpers (cn, project filtering)
+├── pages/sections/      # Sections composed by pages/home.tsx
+├── types/               # TypeScript interfaces
+└── utils/               # Small utility components (copy button, theme toggle)
+```

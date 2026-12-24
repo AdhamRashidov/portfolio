@@ -14,42 +14,28 @@ interface ThemeToggleProps {
   showText?: boolean;
 }
 
+// Saqlangan tanlov bo'lmasa, tizim sozlamasiga qaraymiz
+const getInitialIsDark = () => {
+  const savedTheme = localStorage.getItem("theme");
+  if (savedTheme) return savedTheme === "dark";
+  return window.matchMedia("(prefers-color-scheme: dark)").matches;
+};
+
 export const ThemeToggle = ({
   variant = "ghost",
   size = "icon",
   showText = false,
 }: ThemeToggleProps) => {
-  const [isDark, setIsDark] = useState<boolean>(false);
+  const [isDark, setIsDark] = useState<boolean>(getInitialIsDark);
 
   useEffect(() => {
-    const savedTheme = localStorage.getItem("theme");
-
-    const prefersDark = window.matchMedia(
-      "(prefers-color-scheme: dark)",
-    ).matches;
-
-    const shouldBeDark = savedTheme === "dark" || (!savedTheme && prefersDark);
-
-    setIsDark(shouldBeDark);
-
-    if (shouldBeDark) {
-      document.body.classList.add("dark");
-    } else {
-      document.body.classList.remove("dark");
-    }
-  }, []);
+    document.body.classList.toggle("dark", isDark);
+  }, [isDark]);
 
   const toggleTheme = () => {
     const newIsDark = !isDark;
     setIsDark(newIsDark);
-
-    if (newIsDark) {
-      document.body.classList.add("dark");
-      localStorage.setItem("theme", "dark");
-    } else {
-      document.body.classList.remove("dark");
-      localStorage.setItem("theme", "light");
-    }
+    localStorage.setItem("theme", newIsDark ? "dark" : "light");
   };
 
   return (

@@ -112,9 +112,7 @@ export const Projects = () => {
           />
           <p className="text-sm font-mono text-muted-foreground text-center max-w-md">
             <span className="text-foreground/80">{activeLabel}</span> bo'limida
-            hozircha loyihalar yo'q. Yangi loyihalarni{" "}
-            <code className="text-xs text-primary/80">projects.json</code> orqali
-            qo'shing.
+            hozircha loyihalar yo'q. Tez orada qo'shiladi.
           </p>
         </div>
       )}

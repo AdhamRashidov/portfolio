@@ -11,10 +11,20 @@ import {
   DialogTrigger,
   DialogTitle,
 } from "@/components/ui/dialog";
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
+import { Menu } from "lucide-react";
 import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
 
 export const Header = () => {
   const [activeSection, setActiveSection] = useState("");
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   useEffect(() => {
     const observerOptions = {
@@ -147,6 +157,47 @@ export const Header = () => {
               Resume
             </a>
           </Button>
+
+          {/* Mobil navigatsiya */}
+          <Sheet open={isMenuOpen} onOpenChange={setIsMenuOpen}>
+            <SheetTrigger asChild>
+              <Button
+                variant="ghost"
+                size="icon"
+                className="md:hidden"
+                aria-label="Menyuni ochish"
+              >
+                <Menu />
+              </Button>
+            </SheetTrigger>
+            <SheetContent>
+              <SheetHeader>
+                <SheetTitle className="font-mono italic text-2xl">
+                  Menyu
+                </SheetTitle>
+                <SheetDescription>Kerakli bo'limni tanlang</SheetDescription>
+              </SheetHeader>
+              <div className="flex flex-col gap-1 px-4">
+                {navLinks.map((link) => (
+                  <a
+                    key={link.name}
+                    href={link.href}
+                    onClick={(e) => {
+                      setIsMenuOpen(false);
+                      handleScroll(e, link.href);
+                    }}
+                    className={`rounded-xl px-4 py-3 text-base font-medium transition-colors hover:bg-muted ${
+                      activeSection === link.href.substring(1)
+                        ? "bg-muted text-foreground"
+                        : "text-muted-foreground"
+                    }`}
+                  >
+                    {link.name}
+                  </a>
+                ))}
+              </div>
+            </SheetContent>
+          </Sheet>
         </div>
       </nav>
     </header>

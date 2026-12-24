@@ -49,7 +49,7 @@ export const Contact = () => {
               className="rounded-2xl font-bold gap-2"
               asChild
             >
-              <a href="https://adhamrashidov0312@gmail.com" target="_blank">
+              <a href={`mailto:${import.meta.env.VITE_EMAIL}`}>
                 <Mail size={18} /> Email yuborish
               </a>
             </Button>
