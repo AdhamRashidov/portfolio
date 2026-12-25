@@ -1,6 +1,7 @@
 import { CopyButton } from "@/utils/copyButton";
 import { ThemeToggle } from "@/utils/themetoggle";
 import { Button } from "@/custom/button";
+import { useAutoHideHeader } from "@/hooks/useAutoHideHeader";
 import { useState, useEffect } from "react";
 import resume from "@/assets/AdhamRashidov_Resume.pdf";
 import man from "@/assets/images/man.png";
@@ -25,6 +26,7 @@ import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
 export const Header = () => {
   const [activeSection, setActiveSection] = useState("");
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  useAutoHideHeader();
 
   useEffect(() => {
     const observerOptions = {
@@ -67,15 +69,17 @@ export const Header = () => {
     const targetId = href.replace("#", "");
     const element = document.getElementById(targetId);
     if (element) {
+      // Pastga o'tilganda header yashirinadi, yuqoriga qaytilganda joy egallaydi
+      const headerOffset = element.offsetTop > window.scrollY ? 0 : 64;
       window.scrollTo({
-        top: element.offsetTop - 64, // Header balandligini hisobga olamiz
+        top: element.offsetTop - headerOffset,
         behavior: "smooth",
       });
     }
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 border-b border-border bg-background/80 backdrop-blur-md">
+    <header className="fixed top-0 left-0 right-0 z-50 border-b border-border bg-background/80 backdrop-blur-md translate-y-[calc(var(--header-offset)-4rem-1px)] in-[html:not([data-header-hidden])]:translate-y-0 has-[:focus-visible]:translate-y-0 transition-transform duration-300 ease-out motion-reduce:transition-none">
       <nav className="container mx-auto px-4 h-16 flex items-center justify-between">
         {/* Logo */}
         <div className="flex items-center gap-2">

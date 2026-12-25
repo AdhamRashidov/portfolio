@@ -56,12 +56,12 @@ export const Projects = () => {
         </div>
       </div>
 
-      {/* Panel header ostiga yopishganda faqat kartalar scroll bo'ladi */}
+      {/* Panel ekran tepasiga yopishganda faqat kartalar scroll bo'ladi */}
       <div
         ref={panelRef}
-        className="flex flex-col [@media(min-height:600px)]:max-h-[calc(100svh-4rem)]"
+        className="flex flex-col [@media(min-height:600px)]:max-h-svh"
       >
-        <div className="flex flex-wrap shrink-0 gap-1 sm:gap-2 pt-3 pb-1 border-b border-border/40">
+        <div className="sticky top-(--header-offset) z-20 bg-background transition-[top] duration-300 ease-out motion-reduce:transition-none flex flex-wrap shrink-0 gap-1 sm:gap-2 pt-3 pb-1 border-b border-border/40">
           {categories.map((category) => {
             const isActive = category.id === activeCategoryId;
             return (

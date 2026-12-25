@@ -274,6 +274,12 @@
 
 html {
 	scroll-behavior: smooth;
+	/* Header egallagan joy; header yashiringanda 0 bo'ladi (useAutoHideHeader) */
+	--header-offset: 4rem;
+  }
+
+  html[data-header-hidden] {
+	--header-offset: 0rem;
   }
   
   /* Navbardagi padding-top uchun joy (header 64px) */
